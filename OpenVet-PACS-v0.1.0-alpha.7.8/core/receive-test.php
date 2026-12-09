@@ -1,0 +1,5 @@
+<?php
+// Isolated receiver test; no auto ingestion while storescp is running.
+require __DIR__.'/../app/bootstrap.php';if(PHP_SAPI!=='cli')exit(1);
+if(!in_array('--isolated-test',$argv,true)){fwrite(STDERR,"Use --isolated-test only after restricting Windows firewall to the approved test sender.\n");exit(1);}
+try{$lock=fopen(dirp('receiver.lock'),'c');if(!$lock||!flock($lock,LOCK_EX|LOCK_NB))throw new RuntimeException('Receiver already running');$folder=dirp('incoming/receiver-'.date('Ymd-His').'-'.bin2hex(random_bytes(4)));mkdirp($folder);echo "Test receiver output: $folder\nStop only after sender finishes. No automatic import.\n";$p=proc_open([toolpath('storescp'),'-v','+uf','+B','-aet',ae(cfg()['dicom_ae']),'-od',$folder,(string)port(cfg()['dicom_port'])],[0=>STDIN,1=>STDOUT,2=>STDERR],$pipes,$folder,null,['bypass_shell'=>true]);if(!is_resource($p))throw new RuntimeException('Receiver launch failed');exit(proc_close($p));}catch(Throwable $e){fwrite(STDERR,$e->getMessage().PHP_EOL);exit(1);}
