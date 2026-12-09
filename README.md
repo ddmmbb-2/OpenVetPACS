@@ -1,0 +1,2 @@
+# OpenVetPACS
+基於PHP架構使用dcmtk與ohif的開源PACS
