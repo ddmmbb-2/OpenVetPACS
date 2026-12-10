@@ -277,6 +277,10 @@ OpenVetPACS/
 
 ## 授權及第三方專案
 
-本專案以免費、開源分享為目標；本專案正式授權以後續公布的 LICENSE 為準。Apache、PHP、SQLite、DCMTK、GDCM、WinSW、OHIF、QR Code 等第三方元件仍依各自授權條款使用與散布，不因本專案而變更授權。發行包應依上游授權保留必要聲明及其他散布義務。
+本專案自行開發且有權授權的程式碼與文件採用 **[MIT License](LICENSE)**，允許免費使用、修改、商業使用及重新散布，但須保留原有著作權及授權聲明。
+
+Apache、PHP、SQLite、DCMTK、GDCM、WinSW、OHIF、QR Code 等第三方元件仍依各自授權條款使用與散布，不因本專案而變更授權。詳見 [第三方授權聲明](THIRD-PARTY-NOTICES.md)；發行包須保留各上游要求的完整授權及其他必要聲明。
+
+本版本仍為 Alpha 開發測試版，未宣稱取得醫療器材認證或正式臨床診斷用途資格。請參閱 [醫療用途及部署免責聲明](DISCLAIMER.md)。
 
 歡迎醫院、醫療人員及開發者參與測試與回報問題：[GitHub Issues](https://github.com/ddmmbb-2/OpenVetPACS/issues)。請勿在公開 Issue 上傳含個人或病患資料的 DICOM、資料庫、金鑰或未去除敏感資訊的日誌。
